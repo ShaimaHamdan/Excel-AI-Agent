@@ -128,9 +128,7 @@ For later sessions, start the services with `docker compose up -d` and open Herm
 
 > Use excel-forecasting on /data/input/sales.xlsx. Train on the first 35 days and reserve April 5–11 for evaluation. Compare a seven-day moving average with a linear trend. Predict the whole holdout without using any holdout actuals as inputs. Report mean absolute error for each method. Refit the better method on all 42 days and forecast April 12–18 in /data/output/forecast.xlsx. Explain the limits of a single holdout week.
 
-### جرّبي سؤالًا بالعربي
 
-> حلّلي ملف `/data/input/sales.xlsx` وقارني الأسبوع من 8 إلى 14 مارس بالأسبوع من 15 إلى 21 مارس. هل ارتفع الربح مع المبيعات؟ وضّحي أثر التكاليف بالأرقام، واحفظي الحسابات بصيغ Excel في ملف جديد داخل `/data/output` مع الحفاظ على الملف الأصلي.
 
 ## Project structure
 
