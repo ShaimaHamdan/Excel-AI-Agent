@@ -1,0 +1,53 @@
+name: hermes-excel-analyst
+services:
+  ollama:
+    image: ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+    restart: unless-stopped
+    pull_policy: never
+    gpus: all
+    environment:
+      OLLAMA_CONTEXT_LENGTH: '65536'
+      OLLAMA_NO_CLOUD: 'true'
+    volumes:
+    - ollama-data:/root/.ollama
+    networks:
+    - internal
+  excel-mcp:
+    image: hermes-excel-analyst-mcp:2.3.7
+    restart: unless-stopped
+    pull_policy: never
+    environment:
+      EXCEL_MCP_AUTH_TOKEN: ${HERMES_EXCEL_TOKEN:?Run setup_local.py first}
+    volumes:
+    - ./workspace/input:/data/input:ro
+    - ./workspace/output:/data/output:rw
+    networks:
+    - internal
+    build:
+      context: https://github.com/haris-musa/excel-mcp-server.git#aa9c33d65d3967dd31723d165aa0526ccc952feb
+  hermes:
+    image: nousresearch/hermes-agent@sha256:bc79a80fc9cb97521f4380c5d5b2ad88e2469e50fc1d5027339bbb42cc206854
+    command:
+    - hermes
+    - gateway
+    - run
+    restart: unless-stopped
+    pull_policy: never
+    stdin_open: true
+    tty: true
+    environment:
+      MCP_EXCEL_API_KEY: ${HERMES_EXCEL_TOKEN:?Run setup_local.py first}
+    volumes:
+    - ./runtime/hermes:/opt/data
+    depends_on:
+    - ollama
+    - excel-mcp
+    networks:
+    - internal
+volumes:
+  ollama-data:
+    name: hermes-excel-analyst-models
+    external: true
+networks:
+  internal:
+    internal: true

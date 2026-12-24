@@ -1,0 +1,118 @@
+# Hermes Excel Analyst | Local template. Credentials are supplied at runtime.
+_config_version: 54
+model:
+  default: qwen3.5:9b
+  provider: custom
+  base_url: http://ollama:11434/v1
+  context_length: 65536
+  ollama_num_ctx: 65536
+  api_mode: chat_completions
+custom_providers:
+- name: Hermes Excel Analyst — Local Ollama
+  base_url: http://ollama:11434/v1
+  model: qwen3.5:9b
+  api_mode: chat_completions
+  models:
+    qwen3:14b:
+      context_length: 32768
+    qwen3.5:9b:
+      context_length: 65536
+mcp_servers:
+  excel:
+    url: http://excel-mcp:8017/mcp
+    connect_timeout: 30.0
+    headers:
+      Authorization: Bearer ${MCP_EXCEL_API_KEY}
+    enabled: true
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  prefetch_spill_enabled: false
+  memory_char_limit: 2200
+  user_char_limit: 1375
+  nudge_interval: 10
+  write_approval: true
+skills:
+  creation_nudge_interval: 15
+compression:
+  enabled: true
+  checkpoint_required: false
+  progress_notices: false
+  threshold: 0.75
+  threshold_tokens: 45000
+  codex_gpt55_autoraise: true
+  target_ratio: 0.2
+  protect_last_n: 20
+  min_tail_user_messages: 1
+  max_attempts: 3
+  codex_app_server_auto: native
+  codex_responses_native: false
+  codex_responses_compact_threshold: null
+  protect_first_n: 3
+  idle_compact_after_seconds: 0
+  hygiene_max_turn_hold_seconds: 10
+  proactive_prune_tokens: 0
+  proactive_prune_min_result_chars: 8000
+  proactive_prune_min_reclaim_tokens: 4096
+auxiliary:
+  background_review:
+    enabled: true
+    provider: main
+    model: qwen3.5:9b
+  compression:
+    provider: main
+    model: qwen3.5:9b
+    max_concurrency: 1
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2
+onboarding:
+  seen:
+    tool_progress_prompt: true
+platform_toolsets:
+  cli:
+  - file
+  - skills
+  - terminal
+  - vision
+  - memory
+  - cronjob
+agent:
+  max_turns: 90
+  reasoning_effort: medium
+  disabled_toolsets:
+  - a2a
+  - bot_room
+  - browser
+  - catalog
+  - clarify
+  - code_execution
+  - computer_use
+  - connections
+  - context_engine
+  - delegation
+  - desktop_ui
+  - discord
+  - discord_admin
+  - feishu_doc
+  - feishu_drive
+  - image_gen
+  - kanban
+  - onboarding
+  - project
+  - session_search
+  - stt
+  - todo
+  - tts
+  - video
+  - video_gen
+  - web
+  - x_search
+terminal:
+  backend: local
+  cwd: .
+  timeout: 180
+updates:
+  check: false
